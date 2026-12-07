@@ -11,5 +11,6 @@ jobs:
         with: {python-version: "3.12"}
       - run: R=300 python -I src/pe1_lexicon.py > results/pe1.log
       - run: BASELINES=1 RP=200 python -I src/pe2_subsetsum.py > results/pe2.log
+      - run: N_PERM=2000 python -I src/pe3_desset.py > results/pe3.log
       - uses: actions/upload-artifact@v4
         with: {name: results, path: results/}

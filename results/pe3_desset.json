@@ -1,0 +1,73 @@
+{
+ "elamite_words": 900,
+ "tests": {
+  "desset": {
+   "n_valued_signs": 58,
+   "T1": {
+    "valued_tested": 15,
+    "valued_system_bound": 2,
+    "unvalued_tested": 37,
+    "unvalued_system_bound": 5,
+    "p_fisher_valued_more_bound": 0.6623883054965386,
+    "system_bound_valued_signs": [
+     [
+      "M297",
+      "ri2",
+      "C",
+      {
+       "C": 63,
+       "S": 1
+      },
+      0.006
+     ],
+     [
+      "M288",
+      "pu2",
+      "C",
+      {
+       "C": 115,
+       "S": 3,
+       "D": 1
+      },
+      0.006
+     ]
+    ]
+   },
+   "T2": {
+    "n_runs": 675,
+    "n_run_signs": 1584,
+    "obs_mean_logp": -4.694425618828326,
+    "null_mean": -4.837259590657733,
+    "null_sd": 0.16212155003237763,
+    "z": 0.8810301394286019,
+    "p": 0.1938061938061938
+   }
+  },
+  "dahl": {
+   "n_valued_signs": 19,
+   "T1": {
+    "valued_tested": 10,
+    "valued_system_bound": 0,
+    "unvalued_tested": 42,
+    "unvalued_system_bound": 7,
+    "p_fisher_valued_more_bound": 1.0,
+    "system_bound_valued_signs": []
+   },
+   "T2": {
+    "n_runs": 380,
+    "n_run_signs": 865,
+    "obs_mean_logp": -4.561563824314053,
+    "null_mean": -4.5893526423174125,
+    "null_sd": 0.1836715752163424,
+    "z": 0.15129623607042966,
+    "p": 0.4195804195804196
+   }
+  }
+ },
+ "positive_control": {
+  "n_runs": 675,
+  "reps": 20,
+  "share_p_below_0.01": 1.0,
+  "median_p": 0.004975124378109453
+ }
+}

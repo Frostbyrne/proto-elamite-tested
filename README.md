@@ -39,6 +39,23 @@ and grouped by tablet, so no tablet is in both training and test.
 - **Arithmetic validation by subset sums gives independent support** (`src/pe2_subsetsum.py`, `results/pe2_subsetsum.json`). Take 57 tablets where a reverse total equals the sum of some subset of intact obverse entries in some valid system, but not in all of them. The system predicted from the tablet's signs alone, by a model trained only on other tablets' notation, makes the arithmetic close on **38** of them. Comparisons: 31.7 expected from prior-weighted random choice (p = 0.007), 33 for "always pick the most common valid system", and a mean of 32.4 (max 38) for a model trained on shuffled labels (p = 0.03). This is moderate evidence that the sign→system associations are real.
 - **Full-sum validation alone is underpowered.** The whole corpus has only **9 tablets** whose obverse entries sum to a reverse total in some system, but not in every system their notation allows. On those, the sign-predicted system balances the tablet 6 times, against 4.9 expected (p = 0.23). The surviving totals are too few to validate sign semantics by arithmetic at scale. This is a quantitative limit on the "use the totals" approach.
 
+## Do the proposed phonetic values read as Elamite? (`src/pe3_desset.py`, `results/pe3_desset.json`)
+
+Desset, Tabibzadeh, Kervran, Basello & Marchesi (2022) deciphered Linear Elamite and proposed carrying syllabic values back to Proto-Elamite signs; Dahl (2019) proposed others. We took the sign→value assignments from sfu-natlang/pe-sign-value-data: 58 Desset signs and 19 Dahl signs with syllabic values.
+
+**T2, language test.** Take every run of 2 or more consecutive valued signs in a Proto-Elamite entry: 675 runs (1,584 signs) under Desset's values. Read each run with the proposed values, and score it with a syllable-bigram model of Elamite built from CDLI's 77 Elamite cuneiform texts. Null: the same values permuted among the same signs (1,000 permutations).
+- **Positive control:** held-out Elamite words, given pseudo-signs and subsampled to the same 675 runs. The test identifies the true values in **20 of 20** replicates (p < 0.01).
+- **Desset et al. values:** Proto-Elamite runs are **not** more Elamite-like than under permuted values (z = 0.88, **p = 0.19**).
+- **Dahl values:** p = 0.42.
+
+**T1, metrology test.** Phonetic signs should not be bound to one numeral system. Across all signs, valued signs are no more system-bound than unvalued ones: 2/15 vs 5/37, p = 0.66. But the two system-bound valued signs are Desset's *pu₂* (M288, capacity on 115 of 119 tablets) and *ri₂* (M297, capacity on 63 of 64). Those are the corpus's strongest grain-measure signs, which is logogram behaviour. Desset's most frequent "words", e-pu₂, i-pu₂, u₂-pu₂, a-pu₂ and na-pu₂, are all "sign + M288", i.e. qualifier plus grain sign.
+
+**Reading.** With a test that recovers true values easily at this sample size, the proposed Proto-Elamite syllabary does not make the texts look like Elamite. This does not refute the Linear Elamite decipherment itself, nor a historical link between the scripts. It does mean that carrying the values back to Proto-Elamite is not supported by the texts.
+
+**Caveats.**
+- The Elamite reference corpus is 1,500–2,500 years younger, and Proto-Elamite runs may not be words at all, so the real-world power is lower than the positive control suggests.
+- Polyvalent signs, both logographic and syllabic, could dilute a true signal.
+
 **Status.** These results are exploratory: cross-validated and permutation-controlled, but not pre-registered.
 
 ## Data and credits
