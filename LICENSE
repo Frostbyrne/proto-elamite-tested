@@ -1,0 +1,5 @@
+Code (src/): MIT License, Copyright (c) 2026 Frostbyrne. Permission is hereby granted, free of charge, to any person
+obtaining a copy of this software to deal in it without restriction, subject to including this notice. THE SOFTWARE IS
+PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+Data: data/pe.json is derived from the CDLI ATF transliterations (cdli-gh/data); cite CDLI and the editors
+(Scheil, MDP; Englund; Dahl). Numeral values follow Born, Monroe, Kelley & Sarkar 2025 (arXiv 2502.00090v2, Fig. 1).
