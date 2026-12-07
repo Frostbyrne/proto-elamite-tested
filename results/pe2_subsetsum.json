@@ -817,8 +817,8 @@
  ],
  "baseline_majority_among_valid": 33,
  "null_permuted_model": {
-  "mean": 32.38333333333333,
-  "max": 38,
-  "p": 0.03278688524590164
+  "mean": 32.625,
+  "max": 39,
+  "p": 0.014925373134328358
  }
 }
