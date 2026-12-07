@@ -34,7 +34,7 @@ and grouped by tablet, so no tablet is in both training and test.
 | M054 | D | 16 (D 6, C 10) | candidate. M054 is read as "yoke" (Damerow & Englund 1989). Yokes counted decimally, like animals, is plausible |
 | M354 | B | 7 (B 2) | weak: B is rare, so two tablets reach significance |
 
-**Negative results:**
+**Arithmetic checks and negative results:**
 - The worker sign M388 and the small-cattle sign M346 are *not* recovered as decimal. M388 appears mostly in capacity entries, which matches its use in ration texts and Born et al.'s list of multi-system signs.
 - **Arithmetic validation by subset sums gives independent support** (`src/pe2_subsetsum.py`, `results/pe2_subsetsum.json`). Take 57 tablets where a reverse total equals the sum of some subset of intact obverse entries in some valid system, but not in all of them. The system predicted from the tablet's signs alone, by a model trained only on other tablets' notation, makes the arithmetic close on **38** of them. Comparisons: 31.7 expected from prior-weighted random choice (p = 0.007), 33 for "always pick the most common valid system", and a mean of 32.4 (max 38) for a model trained on shuffled labels (p = 0.03). This is moderate evidence that the sign→system associations are real.
 - **Full-sum validation alone is underpowered.** The whole corpus has only **9 tablets** whose obverse entries sum to a reverse total in some system, but not in every system their notation allows. On those, the sign-predicted system balances the tablet 6 times, against 4.9 expected (p = 0.23). The surviving totals are too few to validate sign semantics by arithmetic at scale. This is a quantitative limit on the "use the totals" approach.
