@@ -17,7 +17,7 @@ PE3  per-sign affinities: for signs on >= 5 tablets with labels, tablet-level co
      by permuting system labels across tablets; Benjamini-Hochberg.  Positive controls: Englund 2004
      anchors M388 (workers, D), M346 (small cattle, D), M288 (grain, C), M376 (S).
 """
-import sys, os, json, math, random, collections
+import sys, os, re, json, math, random, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from numerals import readings
 
@@ -36,7 +36,7 @@ def load():
         for i, e in enumerate(t['entries']):
             if not e['numerals'] or e['damaged']: continue
             rd = readings(e['numerals'])
-            signs = [s for s in e['signs'] if s != 'x']
+            signs = [re.sub(r'[#?!\[\]]', '', s) for s in e['signs'] if s != 'x']
             ents.append({'tab': t['id'], 'i': i, 'signs': signs, 'read': rd, 'surface': e['surface'],
                          'label': next(iter(rd)) if len(rd) == 1 else None})
     return T, ents
@@ -136,7 +136,7 @@ def main():
         valid = [s for s in SYS if all(s in r for r in Rd + TT)]
         if bal and len(valid) > len(bal):            # informative: some valid system does NOT balance
             arith.append({'tab': t['id'], 'balancing': bal, 'valid': valid,
-                          'signs': [x for e in t['entries'] for x in e['signs'] if x != 'x']})
+                          'signs': [re.sub(r'[#?!\[\]]', '', x) for e in t['entries'] for x in e['signs'] if x != 'x']})
     hits = 0; null_hits = []
     prior_all = collections.Counter(e['label'] for e in lab)
     rows = []
