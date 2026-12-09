@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Proto-Elamite under statistical controls: which signs go with which numeral system, tested on held-out tablets and against tablet arithmetic"
+authors:
+  - name: "Frostbyrne"
+version: "1.2.1"
+date-released: "2026-12-09"
+repository-code: "https://github.com/Frostbyrne/proto-elamite-tested"
