@@ -1,5 +1,7 @@
 # Proto-Elamite, tested: which signs are counted with which number system?
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011794.svg)](https://doi.org/10.5281/zenodo.25011794)
+
 Proto-Elamite (c. 3100–2900 BCE, mostly Susa) is an undeciphered accounting script. Its tablets record quantities in
 several numeral systems: decimal (D), sexagesimal (S), bisexagesimal (B) and capacity (C). Englund (2004) noted
 that "a comparably systematic analysis of the areas of application of proto-Elamite numerical systems has not yet been
